@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "podcast-guest-card": "../podcast-guest-card/index"
+  }
+}

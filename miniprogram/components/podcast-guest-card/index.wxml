@@ -1,0 +1,46 @@
+<view class="guest-card guest-card--{{vm.role}}" wx:if="{{vm.displayName}}">
+  <view class="guest-card__head">
+    <view class="guest-card__identity">
+      <text class="guest-card__name">{{vm.displayName}}</text>
+      <text class="guest-card__title" wx:if="{{vm.title}}">{{vm.title}}</text>
+    </view>
+    <text class="guest-card__role" wx:if="{{vm.showRoleTag}}">{{vm.roleLabel}}</text>
+  </view>
+
+  <view
+    class="guest-card__company"
+    wx:if="{{vm.hasCompany}}"
+    bindtap="onCompanyTap"
+    hover-class="guest-card__company--pressed"
+    hover-stay-time="80"
+  >
+    <image
+      class="guest-card__logo-img"
+      wx:if="{{vm.showLogoImage}}"
+      src="{{vm.logoUrl}}"
+      mode="aspectFill"
+    />
+    <view class="guest-card__logo-text" wx:else>
+      <text>{{vm.logoInitials}}</text>
+    </view>
+
+    <view class="guest-card__company-main">
+      <text class="guest-card__company-name">{{vm.companyShortName}}</text>
+      <view class="guest-card__tags" wx:if="{{vm.hasCapabilityTags}}">
+        <text class="guest-card__tag" wx:for="{{vm.capabilityTags}}" wx:key="*this">{{item}}</text>
+        <text class="guest-card__tag guest-card__tag--more" wx:if="{{vm.capabilityOverflowLabel}}">{{vm.capabilityOverflowLabel}}</text>
+      </view>
+    </view>
+
+    <text
+      class="guest-card__cert"
+      wx:if="{{vm.showCertBadge}}"
+      aria-label="{{vm.certBadgeLabel}}"
+    >{{vm.certBadgeText}}</text>
+    <text class="guest-card__chevron" wx:if="{{vm.canNavigate}}">›</text>
+  </view>
+
+  <view class="guest-card__action" wx:if="{{vm.showActionSlot}}">
+    <slot name="action"></slot>
+  </view>
+</view>

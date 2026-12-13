@@ -1,0 +1,10 @@
+<view class="company">
+  <image class="company__logo" wx:if="{{logo}}" src="{{logo}}" mode="aspectFill" />
+  <text class="company__name">{{shortName || '未找到该企业'}}</text>
+  <text class="company__meta" wx:if="{{companyId}}">company_id: {{companyId}}</text>
+  <text class="company__cert" wx:if="{{certLabel}}">认证等级：{{certLabel}}</text>
+  <view class="company__tags" wx:if="{{tags.length}}">
+    <text class="company__tag" wx:for="{{tags}}" wx:key="*this">{{item}}</text>
+  </view>
+  <text class="company__note">能力卡完整内容由 CRM 侧工单提供，本页是跳转落点。</text>
+</view>

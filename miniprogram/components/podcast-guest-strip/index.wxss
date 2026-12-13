@@ -1,0 +1,16 @@
+.guest-strip {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.guest-strip__track {
+  display: flex;
+  align-items: stretch;
+  padding: 8rpx 24rpx 24rpx;
+}
+
+.guest-strip__item {
+  flex: 0 0 auto;
+  width: 520rpx;
+  margin-right: 20rpx;
+}

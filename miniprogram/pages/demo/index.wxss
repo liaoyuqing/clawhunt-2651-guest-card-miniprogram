@@ -1,0 +1,45 @@
+.demo {
+  padding: 32rpx 0 48rpx;
+}
+
+.demo__header {
+  display: flex;
+  flex-direction: column;
+  padding: 0 32rpx 24rpx;
+}
+
+.demo__title {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 52rpx;
+}
+
+.demo__subtitle {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.demo__case {
+  margin: 0 32rpx 32rpx;
+}
+
+.demo__case-label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.demo__refer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68rpx;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  color: #ffffff;
+  background: var(--td-brand-color, #0052d9);
+}

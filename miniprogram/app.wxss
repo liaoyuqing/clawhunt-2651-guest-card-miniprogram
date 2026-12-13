@@ -1,0 +1,6 @@
+page {
+  background: var(--td-bg-color-page, #f5f6f7);
+  color: var(--td-text-color-primary, rgba(0, 0, 0, 0.9));
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

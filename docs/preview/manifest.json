@@ -1,0 +1,37 @@
+[
+  {
+    "id": "case-01",
+    "page": "case-01.html",
+    "shot": "case-01-full-profile.png",
+    "width": 375,
+    "height": 360
+  },
+  {
+    "id": "case-02",
+    "page": "case-02.html",
+    "shot": "case-02-non-member.png",
+    "width": 375,
+    "height": 230
+  },
+  {
+    "id": "case-03",
+    "page": "case-03.html",
+    "shot": "case-03-cert-l0-hidden.png",
+    "width": 375,
+    "height": 336
+  },
+  {
+    "id": "case-04",
+    "page": "case-04.html",
+    "shot": "case-04-tags-overflow.png",
+    "width": 375,
+    "height": 344
+  },
+  {
+    "id": "case-05",
+    "page": "case-05.html",
+    "shot": "case-05-strip-horizontal.png",
+    "width": 375,
+    "height": 344
+  }
+]

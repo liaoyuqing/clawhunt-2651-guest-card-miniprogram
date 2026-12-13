@@ -1,0 +1,13 @@
+<scroll-view
+  class="guest-strip"
+  scroll-x
+  enable-flex
+  enhanced
+  show-scrollbar="{{false}}"
+>
+  <view class="guest-strip__track">
+    <view class="guest-strip__item" wx:for="{{guests}}" wx:key="index">
+      <podcast-guest-card guest="{{item}}" />
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,50 @@
+.company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 32rpx;
+  padding: 32rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+}
+
+.company__logo {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 16rpx;
+}
+
+.company__name {
+  margin-top: 20rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.company__meta,
+.company__cert {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.company__tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16rpx;
+}
+
+.company__tag {
+  margin: 0 12rpx 12rpx 0;
+  padding: 4rpx 14rpx;
+  font-size: 22rpx;
+  border-radius: 8rpx;
+  color: #0052d9;
+  background: #ecf2fe;
+}
+
+.company__note {
+  margin-top: 24rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: rgba(0, 0, 0, 0.4);
+}

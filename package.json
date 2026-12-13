@@ -1,0 +1,20 @@
+{
+  "name": "clawhunt-2651-guest-card-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "会员空间平台节目页嘉宾卡组件：企业能力卡与认证等级展示（微信小程序原生 + TypeScript）",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "logos": "node scripts/make-logos.mjs",
+    "test": "node --test tests/logic.test.ts tests/routes.test.ts tests/mock.test.ts tests/component-source.test.ts",
+    "test:log": "node scripts/run-tests.mjs",
+    "preview": "node scripts/build-preview.mjs",
+    "shots": "node scripts/shoot.mjs",
+    "evidence": "node scripts/report-evidence.mjs",
+    "hygiene": "node scripts/hygiene-check.mjs",
+    "verify": "node scripts/make-logos.mjs && node scripts/run-tests.mjs && node scripts/build-preview.mjs && node scripts/shoot.mjs && node scripts/report-evidence.mjs && node scripts/hygiene-check.mjs"
+  }
+}

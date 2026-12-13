@@ -1,0 +1,9 @@
+hygiene scan: files=62 text_scanned=50 rules=7
+rule=platform_token_prefix hits=0
+rule=bearer_header hits=0
+rule=full_commit_digest hits=0
+rule=loopback_hostname hits=0
+rule=loopback_address hits=0
+rule=bare_ipv4 hits=0
+rule=reserved_word hits=0
+result=clean

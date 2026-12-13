@@ -1,0 +1,132 @@
+# 整轮运行：node --test tests/logic.test.ts tests/routes.test.ts tests/mock.test.ts tests/component-source.test.ts
+✔ 组件声明：component 为 true，目录为 components/podcast-guest-card (1.2278ms)
+✔ 模板绑定全部取自视图模型 (22.3164ms)
+✔ action slot 只在 showActionSlot 为真时渲染 (0.4907ms)
+✔ 企业区绑定点击事件，跳转地址来自路由表而非字面量 (13.6453ms)
+✔ 模板不出现任何联系方式字段 (0.8175ms)
+✔ 样式基于 TDesign 设计变量，并提供等值兜底 (16.151ms)
+✔ 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局 (0.9638ms)
+✔ 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮 (11.3152ms)
+✔ 跳转落点页存在并从 query 读取 company_id (10.174ms)
+✔ 角色枚举：guest/host/onstage 各自中文标签 (2.4779ms)
+✔ 未知角色回退为 guest，不抛错 (0.2659ms)
+✔ 认证等级归一：大小写与 L 前缀都接受 (0.1538ms)
+✔ 认证等级枚举四档，L0 不显示徽章 (0.1134ms)
+✔ 未知等级不显示徽章 (0.4335ms)
+✔ 默认参数：空输入不崩溃且全部字段为空值 (0.5878ms)
+✔ 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章 (0.1702ms)
+✔ 非会员嘉宾：company 为空时只保留显示名与头衔 (0.1206ms)
+✔ 空企业对象与空数组同样算非会员 (0.1446ms)
+✔ 能力标签最多 5 个，超出部分计数为 +N (0.2784ms)
+✔ 标签清洗：去空白、去空串、去重且保持顺序 (0.125ms)
+✔ 标签渲染取前 5 个并带 +N 文案 (0.119ms)
+✔ logo 缺失时生成文字方块，取简称前两个字符 (0.092ms)
+✔ action slot：guest / onstage 渲染，host 不渲染 (0.0763ms)
+✔ host 卡片仍显示企业区，但 isHost 标记为真 (0.0746ms)
+✔ 企业 ID 为空时不能跳转，但仍显示企业区 (0.0924ms)
+✔ 视图模型字段白名单：不含任何联系方式键 (0.2749ms)
+✔ 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含 (0.1828ms)
+✔ 多位嘉宾：批量转换保序、长度一致 (0.1225ms)
+✔ 输入被 trim，title 缺失时为空串而非未定义 (0.0558ms)
+✔ 五种情况的数据齐备：4 张单卡 + 1 组横向滚动 (1.4783ms)
+✔ case-01 完整信息：4 个标签、L2 徽章、可跳转 (1.5672ms)
+✔ case-02 非会员：只有显示名与头衔 (0.2327ms)
+✔ case-03 L0 未认证：企业信息齐全但无徽章 (0.123ms)
+✔ case-04 标签超 5 个：前 5 个 + 「+2」 (0.1326ms)
+✔ case-05 横向滚动：主持人卡片不渲染 action slot，其余渲染 (0.1595ms)
+✔ mock 中的 logo 文件真实存在 (1.196ms)
+✔ mock 不含联系方式、邮箱与外部链接 (0.6438ms)
+✔ 能力卡页按 company_id 回查企业 (0.2176ms)
+✔ 企业能力卡路由只在一处定义，且指向 pages 目录 (0.7835ms)
+✔ 路由表与 app.json 的页面清单一致 (0.6401ms)
+✔ companyCardUrl 拼接 company_id 查询参数 (0.1558ms)
+✔ companyCardUrl 对特殊字符做编码，且不产生双斜杠 (0.0985ms)
+✔ company_id 为空时返回空串，调用方据此不跳转 (0.1003ms)
+✔ readCompanyId 解码查询参数并 trim (0.1101ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 1126.5273
+
+# 单文件运行：tests/logic.test.ts
+✔ 角色枚举：guest/host/onstage 各自中文标签 (1.9748ms)
+✔ 未知角色回退为 guest，不抛错 (0.1323ms)
+✔ 认证等级归一：大小写与 L 前缀都接受 (0.136ms)
+✔ 认证等级枚举四档，L0 不显示徽章 (0.1044ms)
+✔ 未知等级不显示徽章 (0.4196ms)
+✔ 默认参数：空输入不崩溃且全部字段为空值 (0.6203ms)
+✔ 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章 (0.1456ms)
+✔ 非会员嘉宾：company 为空时只保留显示名与头衔 (0.1484ms)
+✔ 空企业对象与空数组同样算非会员 (0.1373ms)
+✔ 能力标签最多 5 个，超出部分计数为 +N (0.3753ms)
+✔ 标签清洗：去空白、去空串、去重且保持顺序 (0.1501ms)
+✔ 标签渲染取前 5 个并带 +N 文案 (0.1222ms)
+✔ logo 缺失时生成文字方块，取简称前两个字符 (0.1189ms)
+✔ action slot：guest / onstage 渲染，host 不渲染 (0.0827ms)
+✔ host 卡片仍显示企业区，但 isHost 标记为真 (0.0808ms)
+✔ 企业 ID 为空时不能跳转，但仍显示企业区 (0.21ms)
+✔ 视图模型字段白名单：不含任何联系方式键 (0.2735ms)
+✔ 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含 (0.1878ms)
+✔ 多位嘉宾：批量转换保序、长度一致 (0.1007ms)
+✔ 输入被 trim，title 缺失时为空串而非未定义 (0.0553ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 314.3032
+
+# 单文件运行：tests/routes.test.ts
+✔ 企业能力卡路由只在一处定义，且指向 pages 目录 (0.693ms)
+✔ 路由表与 app.json 的页面清单一致 (0.3956ms)
+✔ companyCardUrl 拼接 company_id 查询参数 (0.1256ms)
+✔ companyCardUrl 对特殊字符做编码，且不产生双斜杠 (0.1032ms)
+✔ company_id 为空时返回空串，调用方据此不跳转 (0.0868ms)
+✔ readCompanyId 解码查询参数并 trim (0.1128ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 332.0604
+
+# 单文件运行：tests/mock.test.ts
+✔ 五种情况的数据齐备：4 张单卡 + 1 组横向滚动 (1.4539ms)
+✔ case-01 完整信息：4 个标签、L2 徽章、可跳转 (1.8373ms)
+✔ case-02 非会员：只有显示名与头衔 (0.2657ms)
+✔ case-03 L0 未认证：企业信息齐全但无徽章 (0.4572ms)
+✔ case-04 标签超 5 个：前 5 个 + 「+2」 (0.2353ms)
+✔ case-05 横向滚动：主持人卡片不渲染 action slot，其余渲染 (0.5572ms)
+✔ mock 中的 logo 文件真实存在 (1.0313ms)
+✔ mock 不含联系方式、邮箱与外部链接 (0.4941ms)
+✔ 能力卡页按 company_id 回查企业 (0.1851ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 470.2852
+
+# 单文件运行：tests/component-source.test.ts
+✔ 组件声明：component 为 true，目录为 components/podcast-guest-card (1.4782ms)
+✔ 模板绑定全部取自视图模型 (0.8276ms)
+✔ action slot 只在 showActionSlot 为真时渲染 (0.5255ms)
+✔ 企业区绑定点击事件，跳转地址来自路由表而非字面量 (0.7397ms)
+✔ 模板不出现任何联系方式字段 (0.8064ms)
+✔ 样式基于 TDesign 设计变量，并提供等值兜底 (2.3435ms)
+✔ 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局 (1.2288ms)
+✔ 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮 (0.6314ms)
+✔ 跳转落点页存在并从 query 读取 company_id (0.6669ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 424.2742

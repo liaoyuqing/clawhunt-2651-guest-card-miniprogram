@@ -1,0 +1,7 @@
+screenshot run: browser=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe scale=2 cases=5
+case=case-01 file=docs/screenshots/case-01-full-profile.png viewport=375x360 png=750x720 bytes=52482 sha256_16=fc7e915421952a9d signature_ok=true size_ok=true attempts=1
+case=case-02 file=docs/screenshots/case-02-non-member.png viewport=375x230 png=750x460 bytes=27450 sha256_16=efc482d103af7c78 signature_ok=true size_ok=true attempts=1
+case=case-03 file=docs/screenshots/case-03-cert-l0-hidden.png viewport=375x336 png=750x672 bytes=46858 sha256_16=0bb8ddded3c888da signature_ok=true size_ok=true attempts=1
+case=case-04 file=docs/screenshots/case-04-tags-overflow.png viewport=375x344 png=750x688 bytes=48709 sha256_16=c5603a6a2db3aeba signature_ok=true size_ok=true attempts=1
+case=case-05 file=docs/screenshots/case-05-strip-horizontal.png viewport=375x344 png=750x688 bytes=51598 sha256_16=922ba74761238962 signature_ok=true size_ok=true attempts=1
+cases=5 failed=0

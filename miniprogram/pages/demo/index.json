@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "嘉宾卡示例",
+  "usingComponents": {
+    "podcast-guest-card": "../../components/podcast-guest-card/index",
+    "podcast-guest-strip": "../../components/podcast-guest-strip/index"
+  }
+}

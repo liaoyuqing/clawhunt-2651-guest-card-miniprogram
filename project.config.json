@@ -1,0 +1,18 @@
+{
+  "appid": "touristappid",
+  "projectname": "clawhunt-2651-guest-card",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "libVersion": "3.5.5",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "urlCheck": false,
+    "useCompilerPlugins": ["typescript"]
+  },
+  "packOptions": {
+    "ignore": []
+  }
+}

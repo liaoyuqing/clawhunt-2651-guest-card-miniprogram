@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>嘉宾卡 case-02</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { width: 375px; background: #f5f6f7; }
+img { display: block; }
+.page { padding: 14px 0 0; }
+.caption { display: flex; align-items: baseline; gap: 8px; margin: 0 16px 12px; }
+.caption__id { flex: 0 0 auto; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; color: #0052d9; white-space: nowrap; }
+.caption__label { font-size: 12px; line-height: 18px; color: rgba(0, 0, 0, 0.55); }
+.stage { padding: 0 16px 24px; }
+.stage--flush { padding: 0 0 24px; }
+.note { margin: 14px 16px 0; font-size: 10px; line-height: 16px; color: rgba(0, 0, 0, 0.3); }
+page {
+  background: var(--td-bg-color-page, #f5f6f7);
+  color: var(--td-text-color-primary, rgba(0, 0, 0, 0.9));
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* 样式基于 TDesign 小程序设计变量，未安装组件库时使用等值兜底色。 */
+.guest-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--td-bg-color-container, #ffffff);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.guest-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.guest-card__identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.guest-card__name {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--td-text-color-primary, rgba(0, 0, 0, 0.9));
+}
+
+.guest-card__title {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--td-text-color-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.guest-card__role {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 17px;
+  border-radius: 4px;
+  color: var(--td-brand-color, #0052d9);
+  background: var(--td-brand-color-light, #ecf2fe);
+}
+
+.guest-card--host .guest-card__role {
+  color: var(--td-warning-color, #e37318);
+  background: var(--td-warning-color-light, #fff1e9);
+}
+
+.guest-card--onstage .guest-card__role {
+  color: var(--td-success-color, #2ba471);
+  background: var(--td-success-color-light, #e8f8f2);
+}
+
+.guest-card__company {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--td-bg-color-container-hover, #f7f8fa);
+}
+
+.guest-card__company--pressed {
+  background: var(--td-bg-color-container-active, #eef0f4);
+}
+
+.guest-card__logo-img,
+.guest-card__logo-text {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.guest-card__logo-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--td-brand-color, #0052d9);
+}
+
+.guest-card__company-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: 10px;
+}
+
+.guest-card__company-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  color: var(--td-text-color-primary, rgba(0, 0, 0, 0.9));
+}
+
+.guest-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.guest-card__tag {
+  margin: 0 6px 4px 0;
+  padding: 1px 6px;
+  font-size: 10px;
+  line-height: 16px;
+  border-radius: 3px;
+  color: var(--td-brand-color, #0052d9);
+  background: var(--td-brand-color-light, #ecf2fe);
+}
+
+.guest-card__tag--more {
+  color: var(--td-text-color-secondary, rgba(0, 0, 0, 0.6));
+  background: var(--td-bg-color-container-active, #e7e9ee);
+}
+
+.guest-card__cert {
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 1px 5px;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 600;
+  border-radius: 3px;
+  color: var(--td-warning-color, #e37318);
+  border: 0.5px solid var(--td-warning-color, #e37318);
+  background: var(--td-bg-color-container, #ffffff);
+}
+
+.guest-card__chevron {
+  flex: 0 0 auto;
+  margin-left: 4px;
+  font-size: 16px;
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.guest-card__action {
+  margin-top: 12px;
+}
+
+.guest-strip {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.guest-strip__track {
+  display: flex;
+  align-items: stretch;
+  padding: 4px 12px 12px;
+}
+
+.guest-strip__item {
+  flex: 0 0 auto;
+  width: 260px;
+  margin-right: 10px;
+}
+
+.demo {
+  padding: 16px 0 24px;
+}
+
+.demo__header {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 12px;
+}
+
+.demo__title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.demo__subtitle {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 17px;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.demo__case {
+  margin: 0 16px 16px;
+}
+
+.demo__case-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 17px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.demo__refer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  font-size: 13px;
+  border-radius: 6px;
+  color: #ffffff;
+  background: var(--td-brand-color, #0052d9);
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="caption"><span class="caption__id">case-02</span><span class="caption__label">非会员嘉宾：company 为空，只显示显示名与头衔</span></div>
+  <div class="stage">
+<div class="guest-card guest-card--guest">
+  <div class="guest-card__head">
+    <div class="guest-card__identity">
+      <span class="guest-card__name">周砚舟</span>
+      <span class="guest-card__title">独立品牌顾问</span>
+    </div>
+  </div>
+</div>
+  </div>
+  <div class="note">等效 HTML 预览：视图模型与 WXSS 与小程序组件同源，仅将 rpx 折算为像素。</div>
+</div>
+</body>
+</html>

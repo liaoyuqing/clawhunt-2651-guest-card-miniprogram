@@ -1,0 +1,21 @@
+# 字段：ac | item | expected | actual | evidence
+# 生成方式：node scripts/report-evidence.mjs（期望值与实测值同源现算）
+AC-01 | 组件目录 | miniprogram/components/podcast-guest-card | miniprogram/components/podcast-guest-card | miniprogram/components/podcast-guest-card/index.wxml
+AC-02 | 显示名与头衔 | 林知远 / 海岚数字产业基金 合伙人 | 林知远 / 海岚数字产业基金 合伙人 | docs/screenshots/case-01-full-profile.png
+AC-03 | 角色标签 | 嘉宾 / 主持人 / 台上嘉宾 | 嘉宾 / 主持人 / 台上嘉宾 | miniprogram/components/podcast-guest-card/logic.ts
+AC-04 | 企业简称与 logo | 海岚资本 / 有 logo 图 | 海岚资本 / showLogoImage=true | miniprogram/assets/logos/hailan.png
+AC-05 | 能力标签上限 | visible=5 overflow=+2 | visible=5 overflow=+2 | docs/screenshots/case-04-tags-overflow.png
+AC-06 | 认证徽章 L2/L3 显示 | L2 / L3 | L2 / L3 | docs/screenshots/case-01-full-profile.png
+AC-07 | 认证徽章 L0 隐藏 | showCertBadge=false certBadgeText=(空) | showCertBadge=false certBadgeText="" | docs/screenshots/case-03-cert-l0-hidden.png
+AC-08 | 点击企业区跳转 | /pages/company-card/index?company_id=c-8801 | /pages/company-card/index?company_id=c-8801 | miniprogram/config/routes.ts
+AC-09 | 路由常量位置 | config/routes.ts 的 ROUTES.companyCard | /pages/company-card/index | miniprogram/config/routes.ts
+AC-10 | 非会员只显示名与头衔 | hasCompany=false showRoleTag=false showActionSlot=false | hasCompany=false showRoleTag=false showActionSlot=false | docs/screenshots/case-02-non-member.png
+AC-11 | action slot 按角色开关 | host=false 其余=true | host=false guest=true onstage=true | docs/screenshots/case-05-strip-horizontal.png
+AC-12 | 组件内不渲染联系方式 | 0 个命中字段 | hits=0 | tests/logic.test.ts
+AC-13 | 多嘉宾横向滚动 | 4 张卡片 + scroll-x | guests=4 scrollX=true | docs/screenshots/case-05-strip-horizontal.png
+AC-14 | 示例页与 mock 数据 | 4 张单卡 + 1 组横排 | singleCards=4 stripGuests=4 | miniprogram/pages/demo/index.wxml
+EVID | docs/screenshots/case-01-full-profile.png | exists=true bytes>0 | exists=true bytes=52482 | docs/screenshots/case-01-full-profile.png
+EVID | docs/screenshots/case-02-non-member.png | exists=true bytes>0 | exists=true bytes=27450 | docs/screenshots/case-02-non-member.png
+EVID | docs/screenshots/case-03-cert-l0-hidden.png | exists=true bytes>0 | exists=true bytes=46858 | docs/screenshots/case-03-cert-l0-hidden.png
+EVID | docs/screenshots/case-04-tags-overflow.png | exists=true bytes>0 | exists=true bytes=48709 | docs/screenshots/case-04-tags-overflow.png
+EVID | docs/screenshots/case-05-strip-horizontal.png | exists=true bytes>0 | exists=true bytes=51598 | docs/screenshots/case-05-strip-horizontal.png
