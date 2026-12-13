@@ -171,7 +171,7 @@ const gallery = [
   '<ul>',
   ...cases.map((item) => '<li><a href="' + item.file + '">' + esc(item.id + ' ' + item.label) + '</a></li>'),
   '</ul>',
-  '<p style="font-size:12px;color:#646a73">截图由 scripts/shoot.mjs 用无头浏览器按 375 像素宽、2 倍像素密度抓取，产物在 docs/screenshots/。</p>',
+  '<p style="font-size:12px;color:#646a73">截图由 scripts/capture.mjs 用无头浏览器按 375 像素宽、2 倍像素密度抓取，产物在 docs/screenshots/。</p>',
   '</body></html>',
 ].join('\n');
 writeFileSync(outDir + 'index.html', gallery);

@@ -159,7 +159,7 @@ export function companyCardUrl(companyId: string): string   // 空 ID 返回空�
 
 ## 八、截图（5 种情况）
 
-本仓库交付的是微信原生组件，WXML/WXSS 不能直接被浏览器打开。截图取自 `docs/preview/` 的**等效 HTML 预览**：预览页使用同一份视图模型（`logic.ts`）与同一份 WXSS（rpx 按 1rpx = 0.5px 折算），结构与 `index.wxml` 一一对应；截图由 `scripts/shoot.mjs` 用无头浏览器真实渲染，非手工拼图，也不是开发者工具导出。
+本仓库交付的是微信原生组件，WXML/WXSS 不能直接被浏览器打开。截图取自 `docs/preview/` 的**等效 HTML 预览**：预览页使用同一份视图模型（`logic.ts`）与同一份 WXSS（rpx 按 1rpx = 0.5px 折算），结构与 `index.wxml` 一一对应；截图由 `scripts/capture.mjs` 用无头浏览器真实渲染，非手工拼图，也不是开发者工具导出。
 
 | 文件 | 情况 | 画面状态 |
 | --- | --- | --- |
