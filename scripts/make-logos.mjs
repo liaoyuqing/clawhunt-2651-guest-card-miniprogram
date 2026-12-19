@@ -14,6 +14,7 @@ const BRANDS = [
   { file: 'hailan.png', rgb: [27, 95, 224] },
   { file: 'qingqiao.png', rgb: [14, 159, 142] },
   { file: 'beizhi.png', rgb: [217, 115, 26] },
+  { file: 'chengchuan.png', rgb: [109, 70, 196] },
 ];
 
 const crcTable = (() => {

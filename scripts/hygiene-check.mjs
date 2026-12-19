@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { join, relative } from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const SKIP_DIRS = new Set(['node_modules', '.git', '.tmp']);
+// miniprogram_npm 是微信开发者工具从官方 TDesign 包生成的构建产物，按第三方 vendor 排除；
+// project.private.config.json 是开发者工具本机状态，被 .gitignore 排除。两者另行做秘密前缀抽查。
+const SKIP_DIRS = new Set(['node_modules', '.git', '.tmp', 'miniprogram_npm']);
+const SKIP_FILES = new Set(['project.private.config.json']);
 const TEXT_EXT = new Set(['.ts', '.js', '.mjs', '.json', '.wxml', '.wxss', '.md', '.log', '.html', '.css', '.txt', '.png']);
 
 const RULES = [
@@ -26,7 +29,7 @@ function walk(dir, out) {
     if (entry.isDirectory()) {
       if (SKIP_DIRS.has(entry.name)) continue;
       walk(join(dir, entry.name), out);
-    } else if (entry.isFile()) {
+    } else if (entry.isFile() && !SKIP_FILES.has(entry.name)) {
       out.push(join(dir, entry.name));
     }
   }
@@ -58,6 +61,7 @@ for (const file of files) {
 
 const log = [
   'hygiene scan: files=' + files.length + ' text_scanned=' + scanned + ' rules=' + RULES.length,
+  'excluded: vendor=miniprogram/miniprogram_npm (TDesign devtools build); local=project.private.config.json',
   ...RULES.map((rule) => 'rule=' + rule.name + ' hits=' + hits.filter((line) => line.includes('rule=' + rule.name)).length),
   ...(hits.length ? ['--- hits ---', ...hits] : ['result=clean']),
 ];

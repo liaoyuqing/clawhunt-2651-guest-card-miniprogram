@@ -1,132 +1,582 @@
 # 整轮运行：node --test tests/logic.test.ts tests/routes.test.ts tests/mock.test.ts tests/component-source.test.ts
-✔ 组件声明：component 为 true，目录为 components/podcast-guest-card (1.1135ms)
-✔ 模板绑定全部取自视图模型 (0.4029ms)
-✔ action slot 只在 showActionSlot 为真时渲染 (0.2443ms)
-✔ 企业区绑定点击事件，跳转地址来自路由表而非字面量 (0.3928ms)
-✔ 模板不出现任何联系方式字段 (0.5029ms)
-✔ 样式基于 TDesign 设计变量，并提供等值兜底 (1.5981ms)
-✔ 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局 (0.4547ms)
-✔ 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮 (0.3015ms)
-✔ 跳转落点页存在并从 query 读取 company_id (0.3138ms)
-✔ 角色枚举：guest/host/onstage 各自中文标签 (2.8405ms)
-✔ 未知角色回退为 guest，不抛错 (0.2476ms)
-✔ 认证等级归一：大小写与 L 前缀都接受 (0.2499ms)
-✔ 认证等级枚举四档，L0 不显示徽章 (0.3248ms)
-✔ 未知等级不显示徽章 (0.7948ms)
-✔ 默认参数：空输入不崩溃且全部字段为空值 (1.2389ms)
-✔ 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章 (0.1974ms)
-✔ 非会员嘉宾：company 为空时只保留显示名与头衔 (0.1257ms)
-✔ 空企业对象与空数组同样算非会员 (0.1336ms)
-✔ 能力标签最多 5 个，超出部分计数为 +N (0.254ms)
-✔ 标签清洗：去空白、去空串、去重且保持顺序 (0.1183ms)
-✔ 标签渲染取前 5 个并带 +N 文案 (0.102ms)
-✔ logo 缺失时生成文字方块，取简称前两个字符 (0.0949ms)
-✔ action slot：guest / onstage 渲染，host 不渲染 (0.0681ms)
-✔ host 卡片仍显示企业区，但 isHost 标记为真 (0.0645ms)
-✔ 企业 ID 为空时不能跳转，但仍显示企业区 (0.0722ms)
-✔ 视图模型字段白名单：不含任何联系方式键 (0.3093ms)
-✔ 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含 (0.1652ms)
-✔ 多位嘉宾：批量转换保序、长度一致 (0.0941ms)
-✔ 输入被 trim，title 缺失时为空串而非未定义 (0.0896ms)
-✔ 五种情况的数据齐备：4 张单卡 + 1 组横向滚动 (2.3263ms)
-✔ case-01 完整信息：4 个标签、L2 徽章、可跳转 (2.5735ms)
-✔ case-02 非会员：只有显示名与头衔 (0.5613ms)
-✔ case-03 L0 未认证：企业信息齐全但无徽章 (0.254ms)
-✔ case-04 标签超 5 个：前 5 个 + 「+2」 (0.4075ms)
-✔ case-05 横向滚动：主持人卡片不渲染 action slot，其余渲染 (0.2023ms)
-✔ mock 中的 logo 文件真实存在 (0.8936ms)
-✔ mock 不含联系方式、邮箱与外部链接 (0.9616ms)
-✔ 能力卡页按 company_id 回查企业 (0.249ms)
-✔ 企业能力卡路由只在一处定义，且指向 pages 目录 (0.8115ms)
-✔ 路由表与 app.json 的页面清单一致 (0.4314ms)
-✔ companyCardUrl 拼接 company_id 查询参数 (0.1491ms)
-✔ companyCardUrl 对特殊字符做编码，且不产生双斜杠 (0.0972ms)
-✔ company_id 为空时返回空串，调用方据此不跳转 (0.099ms)
-✔ readCompanyId 解码查询参数并 trim (0.1711ms)
-ℹ tests 44
-ℹ suites 0
-ℹ pass 44
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ duration_ms 994.2942
+TAP version 13
+# Subtest: 组件声明：component 为 true，t-tag/t-image 使用 tdesign-miniprogram ，构建产物存在
+ok 1 - 组件声明：component 为 true，t-tag/t-image 使用 tdesign-miniprogram ，构建产物存在
+  ---
+  duration_ms: 1.5034
+  type: 'test'
+  ...
+# Subtest: 模板绑定全部取自视图模型，能力标签/徽章/logo 由 TDesign t-tag、t-image 渲染
+ok 2 - 模板绑定全部取自视图模型，能力标签/徽章/logo 由 TDesign t-tag、t-image 渲染
+  ---
+  duration_ms: 0.4417
+  type: 'test'
+  ...
+# Subtest: action slot 只在 showActionSlot 为真时渲染
+ok 3 - action slot 只在 showActionSlot 为真时渲染
+  ---
+  duration_ms: 0.2172
+  type: 'test'
+  ...
+# Subtest: 企业区绑定点击事件，跳转地址来自路由表而非字面量
+ok 4 - 企业区绑定点击事件，跳转地址来自路由表而非字面量
+  ---
+  duration_ms: 0.2787
+  type: 'test'
+  ...
+# Subtest: 模板不出现任何联系方式字段
+ok 5 - 模板不出现任何联系方式字段
+  ---
+  duration_ms: 0.5833
+  type: 'test'
+  ...
+# Subtest: 样式基于 TDesign 设计变量，并提供等值兜底
+ok 6 - 样式基于 TDesign 设计变量，并提供等值兜底
+  ---
+  duration_ms: 0.3828
+  type: 'test'
+  ...
+# Subtest: 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局
+ok 7 - 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局
+  ---
+  duration_ms: 0.3686
+  type: 'test'
+  ...
+# Subtest: 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮；支持 case 查询参数单卡查看
+ok 8 - 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮；支持 case 查询参数单卡查看
+  ---
+  duration_ms: 0.5391
+  type: 'test'
+  ...
+# Subtest: 跳转落点页存在并从 query 读取 company_id
+ok 9 - 跳转落点页存在并从 query 读取 company_id
+  ---
+  duration_ms: 0.4886
+  type: 'test'
+  ...
+# Subtest: 角色枚举：guest/host/onstage 各自中文标签
+ok 10 - 角色枚举：guest/host/onstage 各自中文标签
+  ---
+  duration_ms: 0.9552
+  type: 'test'
+  ...
+# Subtest: 未知角色回退为 guest，不抛错
+ok 11 - 未知角色回退为 guest，不抛错
+  ---
+  duration_ms: 0.1872
+  type: 'test'
+  ...
+# Subtest: 认证等级归一：大小写与 L 前缀都接受
+ok 12 - 认证等级归一：大小写与 L 前缀都接受
+  ---
+  duration_ms: 0.1202
+  type: 'test'
+  ...
+# Subtest: 认证等级枚举四档，L0 不显示徽章
+ok 13 - 认证等级枚举四档，L0 不显示徽章
+  ---
+  duration_ms: 0.0988
+  type: 'test'
+  ...
+# Subtest: 未知等级不显示徽章
+ok 14 - 未知等级不显示徽章
+  ---
+  duration_ms: 0.4415
+  type: 'test'
+  ...
+# Subtest: 默认参数：空输入不崩溃且全部字段为空值
+ok 15 - 默认参数：空输入不崩溃且全部字段为空值
+  ---
+  duration_ms: 1.3479
+  type: 'test'
+  ...
+# Subtest: 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章
+ok 16 - 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章
+  ---
+  duration_ms: 0.2302
+  type: 'test'
+  ...
+# Subtest: 非会员嘉宾：company 为空时只保留显示名与头衔
+ok 17 - 非会员嘉宾：company 为空时只保留显示名与头衔
+  ---
+  duration_ms: 0.1235
+  type: 'test'
+  ...
+# Subtest: 空企业对象与空数组同样算非会员
+ok 18 - 空企业对象与空数组同样算非会员
+  ---
+  duration_ms: 0.465
+  type: 'test'
+  ...
+# Subtest: 能力标签最多 5 个，超出部分计数为 +N
+ok 19 - 能力标签最多 5 个，超出部分计数为 +N
+  ---
+  duration_ms: 0.4875
+  type: 'test'
+  ...
+# Subtest: 标签清洗：去空白、去空串、去重且保持顺序
+ok 20 - 标签清洗：去空白、去空串、去重且保持顺序
+  ---
+  duration_ms: 0.2047
+  type: 'test'
+  ...
+# Subtest: 标签渲染取前 5 个并带 +N 文案
+ok 21 - 标签渲染取前 5 个并带 +N 文案
+  ---
+  duration_ms: 0.1574
+  type: 'test'
+  ...
+# Subtest: logo 缺失时生成文字方块，取简称前两个字符
+ok 22 - logo 缺失时生成文字方块，取简称前两个字符
+  ---
+  duration_ms: 0.0943
+  type: 'test'
+  ...
+# Subtest: action slot：guest / onstage 渲染，host 不渲染
+ok 23 - action slot：guest / onstage 渲染，host 不渲染
+  ---
+  duration_ms: 0.0804
+  type: 'test'
+  ...
+# Subtest: host 卡片仍显示企业区，但 isHost 标记为真
+ok 24 - host 卡片仍显示企业区，但 isHost 标记为真
+  ---
+  duration_ms: 0.0499
+  type: 'test'
+  ...
+# Subtest: 企业 ID 为空时不能跳转，但仍显示企业区
+ok 25 - 企业 ID 为空时不能跳转，但仍显示企业区
+  ---
+  duration_ms: 0.0501
+  type: 'test'
+  ...
+# Subtest: 视图模型字段白名单：不含任何联系方式键
+ok 26 - 视图模型字段白名单：不含任何联系方式键
+  ---
+  duration_ms: 0.3161
+  type: 'test'
+  ...
+# Subtest: 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含
+ok 27 - 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: 多位嘉宾：批量转换保序、长度一致
+ok 28 - 多位嘉宾：批量转换保序、长度一致
+  ---
+  duration_ms: 0.1066
+  type: 'test'
+  ...
+# Subtest: 输入被 trim，title 缺失时为空串而非未定义
+ok 29 - 输入被 trim，title 缺失时为空串而非未定义
+  ---
+  duration_ms: 0.0578
+  type: 'test'
+  ...
+# Subtest: 五种截图情况的数据齐备：5 张单卡 + 1 组横向滚动
+ok 30 - 五种截图情况的数据齐备：5 张单卡 + 1 组横向滚动
+  ---
+  duration_ms: 1.4945
+  type: 'test'
+  ...
+# Subtest: case-01 完整信息：4 个标签、L2 徽章、可跳转
+ok 31 - case-01 完整信息：4 个标签、L2 徽章、可跳转
+  ---
+  duration_ms: 0.1682
+  type: 'test'
+  ...
+# Subtest: case-02 非会员：只有显示名与头衔
+ok 32 - case-02 非会员：只有显示名与头衔
+  ---
+  duration_ms: 0.1199
+  type: 'test'
+  ...
+# Subtest: case-03 L0 未认证：企业信息齐全但无徽章
+ok 33 - case-03 L0 未认证：企业信息齐全但无徽章
+  ---
+  duration_ms: 0.1031
+  type: 'test'
+  ...
+# Subtest: case-04 标签超 5 个：前 5 个 + 「+2」
+ok 34 - case-04 标签超 5 个：前 5 个 + 「+2」
+  ---
+  duration_ms: 0.1424
+  type: 'test'
+  ...
+# Subtest: 横向滚动：主持人卡片不渲染 action slot，其余渲染
+ok 35 - 横向滚动：主持人卡片不渲染 action slot，其余渲染
+  ---
+  duration_ms: 0.1763
+  type: 'test'
+  ...
+# Subtest: mock 中的 logo 文件真实存在
+ok 36 - mock 中的 logo 文件真实存在
+  ---
+  duration_ms: 0.7996
+  type: 'test'
+  ...
+# Subtest: mock 不含联系方式、邮箱与外部链接
+ok 37 - mock 不含联系方式、邮箱与外部链接
+  ---
+  duration_ms: 1.0703
+  type: 'test'
+  ...
+# Subtest: 能力卡页按 company_id 回查企业
+ok 38 - 能力卡页按 company_id 回查企业
+  ---
+  duration_ms: 0.3108
+  type: 'test'
+  ...
+# Subtest: 企业能力卡路由只在一处定义，且指向 pages 目录
+ok 39 - 企业能力卡路由只在一处定义，且指向 pages 目录
+  ---
+  duration_ms: 0.6992
+  type: 'test'
+  ...
+# Subtest: 路由表与 app.json 的页面清单一致
+ok 40 - 路由表与 app.json 的页面清单一致
+  ---
+  duration_ms: 0.4348
+  type: 'test'
+  ...
+# Subtest: companyCardUrl 拼接 company_id 查询参数
+ok 41 - companyCardUrl 拼接 company_id 查询参数
+  ---
+  duration_ms: 0.1292
+  type: 'test'
+  ...
+# Subtest: companyCardUrl 对特殊字符做编码，且不产生双斜杠
+ok 42 - companyCardUrl 对特殊字符做编码，且不产生双斜杠
+  ---
+  duration_ms: 0.1438
+  type: 'test'
+  ...
+# Subtest: company_id 为空时返回空串，调用方据此不跳转
+ok 43 - company_id 为空时返回空串，调用方据此不跳转
+  ---
+  duration_ms: 0.097
+  type: 'test'
+  ...
+# Subtest: readCompanyId 解码查询参数并 trim
+ok 44 - readCompanyId 解码查询参数并 trim
+  ---
+  duration_ms: 0.1424
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 453.4072
 
 # 单文件运行：tests/logic.test.ts
-✔ 角色枚举：guest/host/onstage 各自中文标签 (4.0181ms)
-✔ 未知角色回退为 guest，不抛错 (0.2987ms)
-✔ 认证等级归一：大小写与 L 前缀都接受 (0.3773ms)
-✔ 认证等级枚举四档，L0 不显示徽章 (0.3293ms)
-✔ 未知等级不显示徽章 (0.9944ms)
-✔ 默认参数：空输入不崩溃且全部字段为空值 (1.3513ms)
-✔ 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章 (0.2689ms)
-✔ 非会员嘉宾：company 为空时只保留显示名与头衔 (0.1621ms)
-✔ 空企业对象与空数组同样算非会员 (0.1712ms)
-✔ 能力标签最多 5 个，超出部分计数为 +N (0.5935ms)
-✔ 标签清洗：去空白、去空串、去重且保持顺序 (0.451ms)
-✔ 标签渲染取前 5 个并带 +N 文案 (0.2581ms)
-✔ logo 缺失时生成文字方块，取简称前两个字符 (0.1861ms)
-✔ action slot：guest / onstage 渲染，host 不渲染 (0.2457ms)
-✔ host 卡片仍显示企业区，但 isHost 标记为真 (0.2448ms)
-✔ 企业 ID 为空时不能跳转，但仍显示企业区 (0.2738ms)
-✔ 视图模型字段白名单：不含任何联系方式键 (0.8345ms)
-✔ 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含 (0.3784ms)
-✔ 多位嘉宾：批量转换保序、长度一致 (0.3244ms)
-✔ 输入被 trim，title 缺失时为空串而非未定义 (0.1954ms)
-ℹ tests 20
-ℹ suites 0
-ℹ pass 20
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ duration_ms 710.2657
+TAP version 13
+# Subtest: 角色枚举：guest/host/onstage 各自中文标签
+ok 1 - 角色枚举：guest/host/onstage 各自中文标签
+  ---
+  duration_ms: 0.9028
+  type: 'test'
+  ...
+# Subtest: 未知角色回退为 guest，不抛错
+ok 2 - 未知角色回退为 guest，不抛错
+  ---
+  duration_ms: 0.1879
+  type: 'test'
+  ...
+# Subtest: 认证等级归一：大小写与 L 前缀都接受
+ok 3 - 认证等级归一：大小写与 L 前缀都接受
+  ---
+  duration_ms: 0.1332
+  type: 'test'
+  ...
+# Subtest: 认证等级枚举四档，L0 不显示徽章
+ok 4 - 认证等级枚举四档，L0 不显示徽章
+  ---
+  duration_ms: 0.1079
+  type: 'test'
+  ...
+# Subtest: 未知等级不显示徽章
+ok 5 - 未知等级不显示徽章
+  ---
+  duration_ms: 0.4525
+  type: 'test'
+  ...
+# Subtest: 默认参数：空输入不崩溃且全部字段为空值
+ok 6 - 默认参数：空输入不崩溃且全部字段为空值
+  ---
+  duration_ms: 0.7143
+  type: 'test'
+  ...
+# Subtest: 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章
+ok 7 - 完整嘉宾：显示名、头衔、角色标签、企业简称、logo、L2 徽章
+  ---
+  duration_ms: 0.7547
+  type: 'test'
+  ...
+# Subtest: 非会员嘉宾：company 为空时只保留显示名与头衔
+ok 8 - 非会员嘉宾：company 为空时只保留显示名与头衔
+  ---
+  duration_ms: 0.1224
+  type: 'test'
+  ...
+# Subtest: 空企业对象与空数组同样算非会员
+ok 9 - 空企业对象与空数组同样算非会员
+  ---
+  duration_ms: 0.2812
+  type: 'test'
+  ...
+# Subtest: 能力标签最多 5 个，超出部分计数为 +N
+ok 10 - 能力标签最多 5 个，超出部分计数为 +N
+  ---
+  duration_ms: 0.3879
+  type: 'test'
+  ...
+# Subtest: 标签清洗：去空白、去空串、去重且保持顺序
+ok 11 - 标签清洗：去空白、去空串、去重且保持顺序
+  ---
+  duration_ms: 0.1412
+  type: 'test'
+  ...
+# Subtest: 标签渲染取前 5 个并带 +N 文案
+ok 12 - 标签渲染取前 5 个并带 +N 文案
+  ---
+  duration_ms: 0.1273
+  type: 'test'
+  ...
+# Subtest: logo 缺失时生成文字方块，取简称前两个字符
+ok 13 - logo 缺失时生成文字方块，取简称前两个字符
+  ---
+  duration_ms: 0.0799
+  type: 'test'
+  ...
+# Subtest: action slot：guest / onstage 渲染，host 不渲染
+ok 14 - action slot：guest / onstage 渲染，host 不渲染
+  ---
+  duration_ms: 0.0825
+  type: 'test'
+  ...
+# Subtest: host 卡片仍显示企业区，但 isHost 标记为真
+ok 15 - host 卡片仍显示企业区，但 isHost 标记为真
+  ---
+  duration_ms: 0.0483
+  type: 'test'
+  ...
+# Subtest: 企业 ID 为空时不能跳转，但仍显示企业区
+ok 16 - 企业 ID 为空时不能跳转，但仍显示企业区
+  ---
+  duration_ms: 0.0454
+  type: 'test'
+  ...
+# Subtest: 视图模型字段白名单：不含任何联系方式键
+ok 17 - 视图模型字段白名单：不含任何联系方式键
+  ---
+  duration_ms: 0.2817
+  type: 'test'
+  ...
+# Subtest: 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含
+ok 18 - 反向对照：输入带联系方式时，检测器能命中而视图模型仍不含
+  ---
+  duration_ms: 0.1293
+  type: 'test'
+  ...
+# Subtest: 多位嘉宾：批量转换保序、长度一致
+ok 19 - 多位嘉宾：批量转换保序、长度一致
+  ---
+  duration_ms: 0.0967
+  type: 'test'
+  ...
+# Subtest: 输入被 trim，title 缺失时为空串而非未定义
+ok 20 - 输入被 trim，title 缺失时为空串而非未定义
+  ---
+  duration_ms: 0.0525
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 221.2073
 
 # 单文件运行：tests/routes.test.ts
-✔ 企业能力卡路由只在一处定义，且指向 pages 目录 (3.9823ms)
-✔ 路由表与 app.json 的页面清单一致 (5.5016ms)
-✔ companyCardUrl 拼接 company_id 查询参数 (0.7407ms)
-✔ companyCardUrl 对特殊字符做编码，且不产生双斜杠 (0.9464ms)
-✔ company_id 为空时返回空串，调用方据此不跳转 (0.3084ms)
-✔ readCompanyId 解码查询参数并 trim (0.4334ms)
-ℹ tests 6
-ℹ suites 0
-ℹ pass 6
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ duration_ms 1787.8561
+TAP version 13
+# Subtest: 企业能力卡路由只在一处定义，且指向 pages 目录
+ok 1 - 企业能力卡路由只在一处定义，且指向 pages 目录
+  ---
+  duration_ms: 0.8147
+  type: 'test'
+  ...
+# Subtest: 路由表与 app.json 的页面清单一致
+ok 2 - 路由表与 app.json 的页面清单一致
+  ---
+  duration_ms: 0.4429
+  type: 'test'
+  ...
+# Subtest: companyCardUrl 拼接 company_id 查询参数
+ok 3 - companyCardUrl 拼接 company_id 查询参数
+  ---
+  duration_ms: 0.1152
+  type: 'test'
+  ...
+# Subtest: companyCardUrl 对特殊字符做编码，且不产生双斜杠
+ok 4 - companyCardUrl 对特殊字符做编码，且不产生双斜杠
+  ---
+  duration_ms: 0.1411
+  type: 'test'
+  ...
+# Subtest: company_id 为空时返回空串，调用方据此不跳转
+ok 5 - company_id 为空时返回空串，调用方据此不跳转
+  ---
+  duration_ms: 0.0879
+  type: 'test'
+  ...
+# Subtest: readCompanyId 解码查询参数并 trim
+ok 6 - readCompanyId 解码查询参数并 trim
+  ---
+  duration_ms: 0.095
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 205.4531
 
 # 单文件运行：tests/mock.test.ts
-✔ 五种情况的数据齐备：4 张单卡 + 1 组横向滚动 (2.3713ms)
-✔ case-01 完整信息：4 个标签、L2 徽章、可跳转 (2.6275ms)
-✔ case-02 非会员：只有显示名与头衔 (0.327ms)
-✔ case-03 L0 未认证：企业信息齐全但无徽章 (0.216ms)
-✔ case-04 标签超 5 个：前 5 个 + 「+2」 (0.1525ms)
-✔ case-05 横向滚动：主持人卡片不渲染 action slot，其余渲染 (0.1619ms)
-✔ mock 中的 logo 文件真实存在 (0.7885ms)
-✔ mock 不含联系方式、邮箱与外部链接 (0.6251ms)
-✔ 能力卡页按 company_id 回查企业 (0.2248ms)
-ℹ tests 9
-ℹ suites 0
-ℹ pass 9
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ duration_ms 515.4249
+TAP version 13
+# Subtest: 五种截图情况的数据齐备：5 张单卡 + 1 组横向滚动
+ok 1 - 五种截图情况的数据齐备：5 张单卡 + 1 组横向滚动
+  ---
+  duration_ms: 1.4284
+  type: 'test'
+  ...
+# Subtest: case-01 完整信息：4 个标签、L2 徽章、可跳转
+ok 2 - case-01 完整信息：4 个标签、L2 徽章、可跳转
+  ---
+  duration_ms: 0.1514
+  type: 'test'
+  ...
+# Subtest: case-02 非会员：只有显示名与头衔
+ok 3 - case-02 非会员：只有显示名与头衔
+  ---
+  duration_ms: 0.1088
+  type: 'test'
+  ...
+# Subtest: case-03 L0 未认证：企业信息齐全但无徽章
+ok 4 - case-03 L0 未认证：企业信息齐全但无徽章
+  ---
+  duration_ms: 0.0941
+  type: 'test'
+  ...
+# Subtest: case-04 标签超 5 个：前 5 个 + 「+2」
+ok 5 - case-04 标签超 5 个：前 5 个 + 「+2」
+  ---
+  duration_ms: 0.1004
+  type: 'test'
+  ...
+# Subtest: 横向滚动：主持人卡片不渲染 action slot，其余渲染
+ok 6 - 横向滚动：主持人卡片不渲染 action slot，其余渲染
+  ---
+  duration_ms: 0.1507
+  type: 'test'
+  ...
+# Subtest: mock 中的 logo 文件真实存在
+ok 7 - mock 中的 logo 文件真实存在
+  ---
+  duration_ms: 0.5934
+  type: 'test'
+  ...
+# Subtest: mock 不含联系方式、邮箱与外部链接
+ok 8 - mock 不含联系方式、邮箱与外部链接
+  ---
+  duration_ms: 0.8218
+  type: 'test'
+  ...
+# Subtest: 能力卡页按 company_id 回查企业
+ok 9 - 能力卡页按 company_id 回查企业
+  ---
+  duration_ms: 0.2995
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 213.3363
 
 # 单文件运行：tests/component-source.test.ts
-✔ 组件声明：component 为 true，目录为 components/podcast-guest-card (2.1693ms)
-✔ 模板绑定全部取自视图模型 (0.6263ms)
-✔ action slot 只在 showActionSlot 为真时渲染 (0.4234ms)
-✔ 企业区绑定点击事件，跳转地址来自路由表而非字面量 (0.7069ms)
-✔ 模板不出现任何联系方式字段 (0.5925ms)
-✔ 样式基于 TDesign 设计变量，并提供等值兜底 (1.9362ms)
-✔ 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局 (0.6667ms)
-✔ 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮 (0.5091ms)
-✔ 跳转落点页存在并从 query 读取 company_id (0.3118ms)
-ℹ tests 9
-ℹ suites 0
-ℹ pass 9
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ duration_ms 626.6461
+TAP version 13
+# Subtest: 组件声明：component 为 true，t-tag/t-image 使用 tdesign-miniprogram ，构建产物存在
+ok 1 - 组件声明：component 为 true，t-tag/t-image 使用 tdesign-miniprogram ，构建产物存在
+  ---
+  duration_ms: 1.1699
+  type: 'test'
+  ...
+# Subtest: 模板绑定全部取自视图模型，能力标签/徽章/logo 由 TDesign t-tag、t-image 渲染
+ok 2 - 模板绑定全部取自视图模型，能力标签/徽章/logo 由 TDesign t-tag、t-image 渲染
+  ---
+  duration_ms: 0.3189
+  type: 'test'
+  ...
+# Subtest: action slot 只在 showActionSlot 为真时渲染
+ok 3 - action slot 只在 showActionSlot 为真时渲染
+  ---
+  duration_ms: 0.1748
+  type: 'test'
+  ...
+# Subtest: 企业区绑定点击事件，跳转地址来自路由表而非字面量
+ok 4 - 企业区绑定点击事件，跳转地址来自路由表而非字面量
+  ---
+  duration_ms: 0.2176
+  type: 'test'
+  ...
+# Subtest: 模板不出现任何联系方式字段
+ok 5 - 模板不出现任何联系方式字段
+  ---
+  duration_ms: 0.3361
+  type: 'test'
+  ...
+# Subtest: 样式基于 TDesign 设计变量，并提供等值兜底
+ok 6 - 样式基于 TDesign 设计变量，并提供等值兜底
+  ---
+  duration_ms: 0.2388
+  type: 'test'
+  ...
+# Subtest: 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局
+ok 7 - 多嘉宾横向滚动：scroll-view 开启 scroll-x 与 flex 布局
+  ---
+  duration_ms: 0.276
+  type: 'test'
+  ...
+# Subtest: 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮；支持 case 查询参数单卡查看
+ok 8 - 示例页同时引用单卡与横向滚动组件，并通过 slot 注入引荐按钮；支持 case 查询参数单卡查看
+  ---
+  duration_ms: 0.2649
+  type: 'test'
+  ...
+# Subtest: 跳转落点页存在并从 query 读取 company_id
+ok 9 - 跳转落点页存在并从 query 读取 company_id
+  ---
+  duration_ms: 0.3648
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 203.8049

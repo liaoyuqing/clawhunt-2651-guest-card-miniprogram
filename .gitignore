@@ -3,3 +3,4 @@ node_modules/
 Thumbs.db
 docs/.tmp/
 *.log.tmp
+project.private.config.json

@@ -1,0 +1,75 @@
+# 微信开发者工具真实运行证据（脱敏摘要，2026-12-20，Asia/Shanghai）
+# 截图来源：微信开发者工具内置模拟器，不是浏览器、HTML 预览或手工拼图。
+# 工具：微信开发者工具 2.02.0；CLI 桥 wechatide-skill 0.3.16；会话登录有效（loginExpired=false）。
+# 账号身份字段（openid / 昵称 / 头像）不写入仓库或日志。
+# 项目：仓库根目录导入；miniprogramRoot=miniprogram/；已启用 TypeScript 编译插件；libVersion=3.18.2。
+# 下列尖括号记号 <repo> / <client> 是命令参数别名。
+
+## 1. 构建 npm（TDesign 小程序组件）
+$ wechatide -c <client> build_npm --project <repo>
+ok=true tool=build_npm cost=9979 warnings=[]
+miniprogram/miniprogram_npm/tdesign-miniprogram: 1191 files, 1550038 bytes, 103 component directories
+usingComponents: t-tag -> tdesign-miniprogram/tag/tag; t-image -> tdesign-miniprogram/image/image
+
+## 2. 模拟器运行环境
+systemInfo: SDKVersion=3.18.2, version=8.0.5, brand=devtools, mode=default
+device: iPhone 12/13 (Pro), 390x844, dpr=3, windowHeight=753, statusBarHeight=47
+project.config.json: compileType=miniprogram, libVersion=3.18.2, packNpmManually=true
+
+## 3. 五个状态的官方示例页截图
+# 打开命令：wechatide -c <client> simulator_open_page --project <repo> --page pages/demo/index --query 'case=case-0N'
+# 等待页面完成渲染后：wechatide -c <client> simulator_screenshot --project <repo> --path <repo>/docs/screenshots/<file> --wait 2 --optimize false
+# 每张返回 success=true, imageWidth=435, imageHeight=939；文件为工具直接输出，未做裁切或重绘。
+state | query | screenshot | bytes | captured_at
+L0    | case=case-03 | docs/screenshots/l0-unverified.png | 33636 | 2026-12-20 02:54:41
+L1    | case=case-05 | docs/screenshots/l1-member.png     | 34307 | 2026-12-20 02:55:26
+L2    | case=case-01 | docs/screenshots/l2-member.png     | 36087 | 2026-12-20 02:55:41
+L3    | case=case-04 | docs/screenshots/l3-member.png     | 35200 | 2026-12-20 02:55:56
+nonmember | case=case-02 | docs/screenshots/non-member.png | 25091 | 2026-12-20 02:56:10
+open 回执：currentPage.route=pages/demo/index, title=嘉宾卡示例；聚焦单卡时 cards=1, showStrip=false。
+
+## 4. 运行时组件实例探针
+# 命令：wechatide -c <client> automation_evaluate --project <repo> --fn-source <单行函数>
+# 函数仅读取 getCurrentPages() 末页，selectComponent('#guest-card-'+focusId)，再取选中的 TDesign 子组件 is/data。
+# 原始脱敏结果：docs/checks/runtime-five-states.json。
+TDesign tag is = miniprogram_npm/tdesign-miniprogram/tag/tag
+TDesign image is = miniprogram_npm/tdesign-miniprogram/image/image
+state | logo (TDesign Image) | capability tags | overflow | cert badge
+L0    | qingqiao.png, 88rpx x 88rpx, aspectFill, round, loaded | 3 x primary/light/small | null | null
+L1    | chengchuan.png, 88rpx x 88rpx, aspectFill, round, loaded | 3 x primary/light/small | null | warning/outline/small, text=L1
+L2    | hailun.png, 88rpx x 88rpx, aspectFill, round, loaded | 4 x primary/light/small | null | warning/outline/small, text=L2
+L3    | beizhi.png, 88rpx x 88rpx, aspectFill, round, loaded | 5 x primary/light/small | default/light/small, '+2' | warning/outline/small, text=L3
+nonmember | none | none | none | none
+TDesign 子组件实例合计：19 个 tag + 4 个 image，is 值不匹配数=0。
+视图模型：nonmember displayName=周砚舟, title=独立品牌顾问, showRoleTag=false, hasCompany=false, showActionSlot=false, canNavigate=false。
+L0 视图模型：showCertBadge=false, certBadgeText='', showActionSlot=true, canNavigate=true。
+
+## 5. 真实交互回归（仅为运行期探针，不改仓库代码）
+### 5.1 企业区点击 -> 路由
+case=case-01；坐标点击企业区；运行期捕获 wx.navigateTo 参数：
+{"url":"/pages/company-card/index?company_id=c-8801"}
+pageStack 栈顶：path=pages/company-card/index, query.company_id=c-8801, title=企业能力卡；navigateBack 后回到 case-01。
+### 5.2 action slot 的引荐回调
+case=case-01；点击页面注入的 .demo__refer；运行期捕获的 toast 载荷：
+{"title":"已发起引荐：林知远","icon":"none"}
+docs/checks/runtime-toast-l1.png 可见“已发起引荐：林知远”的真实渲染。
+### 5.3 role=host 不渲染 action slot
+运行期把 mockGuests.hostGuest（stripGuests[0]）临时作为单卡传入示例页，未写回文件。
+探针：role=host, roleLabel=主持人, isHost=true, showActionSlot=false；logo 与 t-tag 正常。
+docs/checks/runtime-host-no-slot.png 可见主持人卡片，无“引荐给会员”按钮；.demo__refer 尺寸 0x0。
+### 5.4 多嘉宾横向滚动
+示例页缺省 view=all：cards=5, stripGuests=4, showStrip=true。pageScrollTo 到底后：
+#guest-strip offset left=16 top=505.33；size=358x208；宿主为 scroll-x 横向轨道。
+docs/checks/runtime-strip-overview.png：初始显示主持人完整、林知远在右边缘被裁切。
+对模拟器页面坐标 touchstart(300,600) -> touchmove(240/180/120,600) -> touchend(120,600)，工具逐次返回 success。
+docs/checks/runtime-strip-after-swipe.png：轨道内容左移，林知远完整出现，主持人移出左侧；证明真实横向滚动。
+
+## 6. 截图像素 / OCR 辅助复核（不替代原图）
+# docs/checks/badge-pixels.json：仅对真实截图的右侧徽章栏做暖色阈值统计，再放大 8x 做 OCR。
+L0/unverified: warmCount=0（无徽章）
+L1/member: warmCount=85, bbox=(352,321)-(376,342), OCR='L1' score=0.999
+L2/member: warmCount=51, bbox=(352,334)-(376,354), OCR='L2' score=0.997
+L3/member: warmCount=50, bbox=(352,334)-(376,354), OCR='L3' score=0.996
+non-member: warmCount=0（无徽章）
+# docs/checks/ocr-five-states.json 为五张真实截图的 RapidOCR 文本与坐标；L0 无 L 徽章、L3 有 '+2'、非会员只有姓名/头衔。
+# 放大裁切证据：docs/checks/badge-l1-member8.png、badge-l2-member8.png、badge-l3-member8.png。

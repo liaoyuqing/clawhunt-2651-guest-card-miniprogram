@@ -1,0 +1,533 @@
+{
+  "L0": {
+    "caseId": "case-03",
+    "pages": [
+      "pages/demo/index"
+    ],
+    "route": "pages/demo/index",
+    "options": {
+      "case": "case-03"
+    },
+    "focusId": "case-03",
+    "showStrip": false,
+    "cards": 1,
+    "vm": {
+      "displayName": "陈书泊",
+      "title": "青桥供应链 总经理",
+      "role": "guest",
+      "roleLabel": "嘉宾",
+      "showRoleTag": true,
+      "isHost": false,
+      "hasCompany": true,
+      "companyId": "c-8802",
+      "companyShortName": "青桥供应链",
+      "logoUrl": "/assets/logos/qingqiao.png",
+      "logoInitials": "青桥",
+      "showLogoImage": true,
+      "capabilityTags": [
+        "仓配一体",
+        "冷链运输",
+        "跨境清关"
+      ],
+      "capabilityOverflowLabel": "",
+      "hasCapabilityTags": true,
+      "showCertBadge": false,
+      "certBadgeText": "",
+      "certBadgeLabel": "",
+      "canNavigate": true,
+      "showActionSlot": true
+    },
+    "logo": {
+      "is": "miniprogram_npm/tdesign-miniprogram/image/image",
+      "data": {
+        "prefix": "t",
+        "isLoading": false,
+        "isFailed": false,
+        "innerStyle": "width: 88rpx;height: 88rpx;",
+        "classPrefix": "t-image",
+        "error": "default",
+        "height": "88rpx",
+        "lazy": false,
+        "loading": "default",
+        "mode": "aspectFill",
+        "shape": "round",
+        "showMenuByLongpress": false,
+        "src": "/assets/logos/qingqiao.png",
+        "tId": "",
+        "webp": false,
+        "width": "88rpx",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    },
+    "tags": [
+      {
+        "index": 0,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 1,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 2,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      }
+    ],
+    "more": null,
+    "cert": null
+  },
+  "L1": {
+    "caseId": "case-05",
+    "pages": [
+      "pages/demo/index"
+    ],
+    "route": "pages/demo/index",
+    "options": {
+      "case": "case-05"
+    },
+    "focusId": "case-05",
+    "showStrip": false,
+    "cards": 1,
+    "vm": {
+      "displayName": "顾明溪",
+      "title": "澄川科技 增长负责人",
+      "role": "guest",
+      "roleLabel": "嘉宾",
+      "showRoleTag": true,
+      "isHost": false,
+      "hasCompany": true,
+      "companyId": "c-8805",
+      "companyShortName": "澄川科技",
+      "logoUrl": "/assets/logos/chengchuan.png",
+      "logoInitials": "澄川",
+      "showLogoImage": true,
+      "capabilityTags": [
+        "数据增长",
+        "出海营销",
+        "用户运营"
+      ],
+      "capabilityOverflowLabel": "",
+      "hasCapabilityTags": true,
+      "showCertBadge": true,
+      "certBadgeText": "L1",
+      "certBadgeLabel": "认证等级 L1 认证会员",
+      "canNavigate": true,
+      "showActionSlot": true
+    },
+    "logo": {
+      "is": "miniprogram_npm/tdesign-miniprogram/image/image",
+      "data": {
+        "prefix": "t",
+        "isLoading": false,
+        "isFailed": false,
+        "innerStyle": "width: 88rpx;height: 88rpx;",
+        "classPrefix": "t-image",
+        "error": "default",
+        "height": "88rpx",
+        "lazy": false,
+        "loading": "default",
+        "mode": "aspectFill",
+        "shape": "round",
+        "showMenuByLongpress": false,
+        "src": "/assets/logos/chengchuan.png",
+        "tId": "",
+        "webp": false,
+        "width": "88rpx",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    },
+    "tags": [
+      {
+        "index": 0,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 1,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 2,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      }
+    ],
+    "more": null,
+    "cert": {
+      "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+      "data": {
+        "prefix": "t",
+        "classPrefix": "t-tag",
+        "className": "t-tag t-tag--warning t-tag--outline t-tag--small t-tag--square",
+        "tagStyle": "",
+        "closable": false,
+        "disabled": false,
+        "icon": null,
+        "maxWidth": null,
+        "shape": "square",
+        "size": "small",
+        "theme": "warning",
+        "variant": "outline",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    }
+  },
+  "L2": {
+    "caseId": "case-01",
+    "pages": [
+      "pages/demo/index"
+    ],
+    "route": "pages/demo/index",
+    "options": {
+      "case": "case-01"
+    },
+    "focusId": "case-01",
+    "showStrip": false,
+    "cards": 1,
+    "vm": {
+      "displayName": "林知远",
+      "title": "海岚数字产业基金 合伙人",
+      "role": "guest",
+      "roleLabel": "嘉宾",
+      "showRoleTag": true,
+      "isHost": false,
+      "hasCompany": true,
+      "companyId": "c-8801",
+      "companyShortName": "海岚资本",
+      "logoUrl": "/assets/logos/hailan.png",
+      "logoInitials": "海岚",
+      "showLogoImage": true,
+      "capabilityTags": [
+        "产业基金",
+        "并购顾问",
+        "跨境合规",
+        "投后管理"
+      ],
+      "capabilityOverflowLabel": "",
+      "hasCapabilityTags": true,
+      "showCertBadge": true,
+      "certBadgeText": "L2",
+      "certBadgeLabel": "认证等级 L2 认证会员",
+      "canNavigate": true,
+      "showActionSlot": true
+    },
+    "logo": {
+      "is": "miniprogram_npm/tdesign-miniprogram/image/image",
+      "data": {
+        "prefix": "t",
+        "isLoading": false,
+        "isFailed": false,
+        "innerStyle": "width: 88rpx;height: 88rpx;",
+        "classPrefix": "t-image",
+        "error": "default",
+        "height": "88rpx",
+        "lazy": false,
+        "loading": "default",
+        "mode": "aspectFill",
+        "shape": "round",
+        "showMenuByLongpress": false,
+        "src": "/assets/logos/hailan.png",
+        "tId": "",
+        "webp": false,
+        "width": "88rpx",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    },
+    "tags": [
+      {
+        "index": 0,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 1,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 2,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 3,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      }
+    ],
+    "more": null,
+    "cert": {
+      "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+      "data": {
+        "prefix": "t",
+        "classPrefix": "t-tag",
+        "className": "t-tag t-tag--warning t-tag--outline t-tag--small t-tag--square",
+        "tagStyle": "",
+        "closable": false,
+        "disabled": false,
+        "icon": null,
+        "maxWidth": null,
+        "shape": "square",
+        "size": "small",
+        "theme": "warning",
+        "variant": "outline",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    }
+  },
+  "L3": {
+    "caseId": "case-04",
+    "pages": [
+      "pages/demo/index"
+    ],
+    "route": "pages/demo/index",
+    "options": {
+      "case": "case-04"
+    },
+    "focusId": "case-04",
+    "showStrip": false,
+    "cards": 1,
+    "vm": {
+      "displayName": "许沐辰",
+      "title": "北辰智库 研究总监",
+      "role": "guest",
+      "roleLabel": "嘉宾",
+      "showRoleTag": true,
+      "isHost": false,
+      "hasCompany": true,
+      "companyId": "c-8803",
+      "companyShortName": "北辰智库",
+      "logoUrl": "/assets/logos/beizhi.png",
+      "logoInitials": "北辰",
+      "showLogoImage": true,
+      "capabilityTags": [
+        "产业研究",
+        "政策解读",
+        "园区规划",
+        "招商引资",
+        "企业培训"
+      ],
+      "capabilityOverflowLabel": "+2",
+      "hasCapabilityTags": true,
+      "showCertBadge": true,
+      "certBadgeText": "L3",
+      "certBadgeLabel": "认证等级 L3 认证会员",
+      "canNavigate": true,
+      "showActionSlot": true
+    },
+    "logo": {
+      "is": "miniprogram_npm/tdesign-miniprogram/image/image",
+      "data": {
+        "prefix": "t",
+        "isLoading": false,
+        "isFailed": false,
+        "innerStyle": "width: 88rpx;height: 88rpx;",
+        "classPrefix": "t-image",
+        "error": "default",
+        "height": "88rpx",
+        "lazy": false,
+        "loading": "default",
+        "mode": "aspectFill",
+        "shape": "round",
+        "showMenuByLongpress": false,
+        "src": "/assets/logos/beizhi.png",
+        "tId": "",
+        "webp": false,
+        "width": "88rpx",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    },
+    "tags": [
+      {
+        "index": 0,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 1,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 2,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 3,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      },
+      {
+        "index": 4,
+        "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+        "theme": "primary",
+        "variant": "light",
+        "size": "small"
+      }
+    ],
+    "more": {
+      "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+      "data": {
+        "prefix": "t",
+        "classPrefix": "t-tag",
+        "className": "t-tag t-tag--default t-tag--light t-tag--small t-tag--square",
+        "tagStyle": "",
+        "closable": false,
+        "disabled": false,
+        "icon": null,
+        "maxWidth": null,
+        "shape": "square",
+        "size": "small",
+        "theme": "default",
+        "variant": "light",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    },
+    "cert": {
+      "is": "miniprogram_npm/tdesign-miniprogram/tag/tag",
+      "data": {
+        "prefix": "t",
+        "classPrefix": "t-tag",
+        "className": "t-tag t-tag--warning t-tag--outline t-tag--small t-tag--square",
+        "tagStyle": "",
+        "closable": false,
+        "disabled": false,
+        "icon": null,
+        "maxWidth": null,
+        "shape": "square",
+        "size": "small",
+        "theme": "warning",
+        "variant": "outline",
+        "ariaHidden": false,
+        "ariaRole": "",
+        "ariaLabel": "",
+        "ariaLabelledby": "",
+        "ariaDescribedby": "",
+        "ariaBusy": false,
+        "style": "",
+        "customStyle": ""
+      }
+    }
+  },
+  "nonmember": {
+    "caseId": "case-02",
+    "pages": [
+      "pages/demo/index"
+    ],
+    "route": "pages/demo/index",
+    "options": {
+      "case": "case-02"
+    },
+    "focusId": "case-02",
+    "showStrip": false,
+    "cards": 1,
+    "vm": {
+      "displayName": "周砚舟",
+      "title": "独立品牌顾问",
+      "role": "guest",
+      "roleLabel": "嘉宾",
+      "showRoleTag": false,
+      "isHost": false,
+      "hasCompany": false,
+      "companyId": "",
+      "companyShortName": "",
+      "logoUrl": "",
+      "logoInitials": "",
+      "showLogoImage": false,
+      "capabilityTags": [],
+      "capabilityOverflowLabel": "",
+      "hasCapabilityTags": false,
+      "showCertBadge": false,
+      "certBadgeText": "",
+      "certBadgeLabel": "",
+      "canNavigate": false,
+      "showActionSlot": false
+    },
+    "logo": null,
+    "tags": [],
+    "more": null,
+    "cert": null
+  }
+}

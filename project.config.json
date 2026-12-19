@@ -1,18 +1,43 @@
 {
-  "appid": "touristappid",
+  "appid": "wx2e7e640aed23548c",
   "projectname": "clawhunt-2651-guest-card",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",
-  "libVersion": "3.5.5",
+  "libVersion": "3.18.2",
   "setting": {
     "es6": true,
     "enhance": true,
     "postcss": true,
     "minified": false,
     "urlCheck": false,
-    "useCompilerPlugins": ["typescript"]
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
   },
   "packOptions": {
-    "ignore": []
-  }
+    "ignore": [],
+    "include": []
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
 }

@@ -14,11 +14,16 @@
     hover-class="guest-card__company--pressed"
     hover-stay-time="80"
   >
-    <image
-      class="guest-card__logo-img"
+    <!-- TDesign t-image 渲染企业 logo；无 logo 地址时保留简称文字兜底。 -->
+    <t-image
+      id="company-logo"
       wx:if="{{vm.showLogoImage}}"
+      t-class="guest-card__logo-img"
       src="{{vm.logoUrl}}"
+      width="88rpx"
+      height="88rpx"
       mode="aspectFill"
+      shape="round"
     />
     <view class="guest-card__logo-text" wx:else>
       <text>{{vm.logoInitials}}</text>
@@ -27,16 +32,31 @@
     <view class="guest-card__company-main">
       <text class="guest-card__company-name">{{vm.companyShortName}}</text>
       <view class="guest-card__tags" wx:if="{{vm.hasCapabilityTags}}">
-        <text class="guest-card__tag" wx:for="{{vm.capabilityTags}}" wx:key="*this">{{item}}</text>
-        <text class="guest-card__tag guest-card__tag--more" wx:if="{{vm.capabilityOverflowLabel}}">{{vm.capabilityOverflowLabel}}</text>
+        <!-- TDesign t-tag：能力标签 theme=primary，折叠计数 theme=default。 -->
+        <t-tag
+          id="cap-tag-{{index}}"
+          wx:for="{{vm.capabilityTags}}"
+          wx:key="*this"
+          size="small"
+          theme="primary"
+          variant="light"
+          t-class="guest-card__tag"
+        >{{item}}</t-tag>
+        <t-tag
+          id="cap-more"
+          wx:if="{{vm.capabilityOverflowLabel}}"
+          size="small"
+          theme="default"
+          variant="light"
+          t-class="guest-card__tag guest-card__tag--more"
+        >{{vm.capabilityOverflowLabel}}</t-tag>
       </view>
     </view>
 
-    <text
-      class="guest-card__cert"
-      wx:if="{{vm.showCertBadge}}"
-      aria-label="{{vm.certBadgeLabel}}"
-    >{{vm.certBadgeText}}</text>
+    <view class="guest-card__cert-wrap" wx:if="{{vm.showCertBadge}}" aria-label="{{vm.certBadgeLabel}}">
+      <!-- TDesign t-tag：L1/L2/L3 徽章，L0 由视图模型关闭整个容器。 -->
+      <t-tag id="cert-badge" size="small" theme="warning" variant="outline" t-class="guest-card__cert">{{vm.certBadgeText}}</t-tag>
+    </view>
     <text class="guest-card__chevron" wx:if="{{vm.canNavigate}}">›</text>
   </view>
 

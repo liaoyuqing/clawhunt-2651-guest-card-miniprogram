@@ -11,10 +11,11 @@
     "logos": "node scripts/make-logos.mjs",
     "test": "node --test tests/logic.test.ts tests/routes.test.ts tests/mock.test.ts tests/component-source.test.ts",
     "test:log": "node scripts/run-tests.mjs",
-    "preview": "node scripts/build-preview.mjs",
-    "shots": "node scripts/capture.mjs",
     "evidence": "node scripts/report-evidence.mjs",
     "hygiene": "node scripts/hygiene-check.mjs",
-    "verify": "node scripts/make-logos.mjs && node scripts/run-tests.mjs && node scripts/build-preview.mjs && node scripts/capture.mjs && node scripts/report-evidence.mjs && node scripts/hygiene-check.mjs"
+    "verify": "node scripts/make-logos.mjs && node scripts/run-tests.mjs && node scripts/report-evidence.mjs && node scripts/hygiene-check.mjs"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.1"
   }
 }

@@ -1,21 +1,34 @@
 # 字段：ac | item | expected | actual | evidence
-# 生成方式：node scripts/report-evidence.mjs（期望值与实测值同源现算）
-AC-01 | 组件目录 | miniprogram/components/podcast-guest-card | miniprogram/components/podcast-guest-card | miniprogram/components/podcast-guest-card/index.wxml
-AC-02 | 显示名与头衔 | 林知远 / 海岚数字产业基金 合伙人 | 林知远 / 海岚数字产业基金 合伙人 | docs/screenshots/case-01-full-profile.png
+# 生成方式：node scripts/report-evidence.mjs（期望值与实测值同源现算；R1-TD-05/06 读取脱敏的真实运行探针）
+AC-01 | 组件目录 | miniprogram/components/podcast-guest-card | exists=true | miniprogram/components/podcast-guest-card/index.wxml
+AC-02 | 显示名与头衔 | 林知远 / 海岚数字产业基金 合伙人 | 林知远 / 海岚数字产业基金 合伙人 | docs/screenshots/l2-member.png
 AC-03 | 角色标签 | 嘉宾 / 主持人 / 台上嘉宾 | 嘉宾 / 主持人 / 台上嘉宾 | miniprogram/components/podcast-guest-card/logic.ts
-AC-04 | 企业简称与 logo | 海岚资本 / 有 logo 图 | 海岚资本 / showLogoImage=true | miniprogram/assets/logos/hailan.png
-AC-05 | 能力标签上限 | visible=5 overflow=+2 | visible=5 overflow=+2 | docs/screenshots/case-04-tags-overflow.png
-AC-06 | 认证徽章 L2/L3 显示 | L2 / L3 | L2 / L3 | docs/screenshots/case-01-full-profile.png
-AC-07 | 认证徽章 L0 隐藏 | showCertBadge=false certBadgeText=(空) | showCertBadge=false certBadgeText="" | docs/screenshots/case-03-cert-l0-hidden.png
-AC-08 | 点击企业区跳转 | /pages/company-card/index?company_id=c-8801 | /pages/company-card/index?company_id=c-8801 | miniprogram/config/routes.ts
+AC-04 | 企业简称与 logo | 海岚资本 / 有 logo 图 | 海岚资本 / showLogoImage=true | docs/screenshots/l2-member.png
+AC-05 | 能力标签上限 | visible=5 overflow=+2 | visible=5 overflow=+2 | docs/screenshots/l3-member.png
+AC-06 | 认证徽章 L1/L2/L3 显示 | L1 / L2 / L3 | L1 / L2 / L3 | docs/screenshots/l1-member.png, l2-member.png, l3-member.png
+AC-07 | 认证徽章 L0 隐藏 | showCertBadge=false certBadgeText=(空) | showCertBadge=false certBadgeText="" | docs/screenshots/l0-unverified.png
+AC-08 | 点击企业区跳转 | /pages/company-card/index?company_id=c-8801 | /pages/company-card/index?company_id=c-8801 | miniprogram/config/routes.ts + docs/checks/devtools-run.log
 AC-09 | 路由常量位置 | config/routes.ts 的 ROUTES.companyCard | /pages/company-card/index | miniprogram/config/routes.ts
-AC-10 | 非会员只显示名与头衔 | hasCompany=false showRoleTag=false showActionSlot=false | hasCompany=false showRoleTag=false showActionSlot=false | docs/screenshots/case-02-non-member.png
-AC-11 | action slot 按角色开关 | host=false 其余=true | host=false guest=true onstage=true | docs/screenshots/case-05-strip-horizontal.png
+AC-10 | 非会员只显示名与头衔 | hasCompany=false showRoleTag=false showActionSlot=false | hasCompany=false showRoleTag=false showActionSlot=false | docs/screenshots/non-member.png
+AC-11 | action slot 按角色开关 | host=false 其余=true | host=false guest=true onstage=true | docs/checks/runtime-host-no-slot.png + docs/checks/runtime-toast-l1.png
 AC-12 | 组件内不渲染联系方式 | 0 个命中字段 | hits=0 | tests/logic.test.ts
-AC-13 | 多嘉宾横向滚动 | 4 张卡片 + scroll-x | guests=4 scrollX=true | docs/screenshots/case-05-strip-horizontal.png
-AC-14 | 示例页与 mock 数据 | 4 张单卡 + 1 组横排 | singleCards=4 stripGuests=4 | miniprogram/pages/demo/index.wxml
-EVID | docs/screenshots/case-01-full-profile.png | exists=true bytes>0 | exists=true bytes=52482 | docs/screenshots/case-01-full-profile.png
-EVID | docs/screenshots/case-02-non-member.png | exists=true bytes>0 | exists=true bytes=27450 | docs/screenshots/case-02-non-member.png
-EVID | docs/screenshots/case-03-cert-l0-hidden.png | exists=true bytes>0 | exists=true bytes=46858 | docs/screenshots/case-03-cert-l0-hidden.png
-EVID | docs/screenshots/case-04-tags-overflow.png | exists=true bytes>0 | exists=true bytes=48709 | docs/screenshots/case-04-tags-overflow.png
-EVID | docs/screenshots/case-05-strip-horizontal.png | exists=true bytes>0 | exists=true bytes=51598 | docs/screenshots/case-05-strip-horizontal.png
+AC-13 | 多嘉宾横向滚动 | 4 张卡片 + scroll-x | guests=4 scrollX=true | docs/checks/runtime-strip-overview.png + runtime-strip-after-swipe.png
+AC-14 | 示例页与 mock 数据 | 5 张单卡 + 1 组横排 | singleCards=5 stripGuests=4 | miniprogram/pages/demo/index.wxml
+R1-TD-01 | TDesign 依赖声明与锁版 | tdesign-miniprogram@1.18.1 | package=1.18.1 lock=1.18.1 | package.json + package-lock.json
+R1-TD-02 | usingComponents 声明 | t-tag + t-image + component=true | t-tag=tdesign-miniprogram/tag/tag t-image=tdesign-miniprogram/image/image component=true | miniprogram/components/podcast-guest-card/index.json
+R1-TD-03 | 构建产物 miniprogram_npm | present=4/4 | present=4/4 | miniprogram/miniprogram_npm/tdesign-miniprogram/
+R1-TD-04 | 模板实际使用 TDesign | t-tag>0 t-image>0 native-image=0 | t-tag=3 t-image=1 native-image=0 | miniprogram/components/podcast-guest-card/index.wxml
+R1-TD-05 | 真实运行中的 TDesign 实例 | 5 态；tag/image 匹配且 mismatches=0 | states=5 tdesignTags=19 tdesignImages=4 mismatches=0 | docs/checks/runtime-five-states.json
+R1-TD-06 | 认证徽章运行时属性 | L1/L2/L3=warning/outline/small；L0/非会员=null | L0=null L1=warning/outline/small L2=warning/outline/small L3=warning/outline/small nonmember=null | docs/checks/runtime-five-states.json
+EVID | L0 未认证 | 真实小程序截图 435x939 bytes>0 | exists=true png=true size=435x939 bytes=33636 | docs/screenshots/l0-unverified.png
+EVID | L1 认证会员 | 真实小程序截图 435x939 bytes>0 | exists=true png=true size=435x939 bytes=34307 | docs/screenshots/l1-member.png
+EVID | L2 认证会员 | 真实小程序截图 435x939 bytes>0 | exists=true png=true size=435x939 bytes=36087 | docs/screenshots/l2-member.png
+EVID | L3 认证会员 | 真实小程序截图 435x939 bytes>0 | exists=true png=true size=435x939 bytes=35200 | docs/screenshots/l3-member.png
+EVID | 非会员 | 真实小程序截图 435x939 bytes>0 | exists=true png=true size=435x939 bytes=25091 | docs/screenshots/non-member.png
+EVID | runtime-five-states.json | exists=true bytes>0 | exists=true bytes=13694 | docs/checks/runtime-five-states.json
+EVID | runtime-host-no-slot.png | exists=true bytes>0 | exists=true bytes=30091 | docs/checks/runtime-host-no-slot.png
+EVID | runtime-strip-overview.png | exists=true bytes>0 | exists=true bytes=77406 | docs/checks/runtime-strip-overview.png
+EVID | runtime-strip-after-swipe.png | exists=true bytes>0 | exists=true bytes=76969 | docs/checks/runtime-strip-after-swipe.png
+EVID | runtime-toast-l1.png | exists=true bytes>0 | exists=true bytes=38091 | docs/checks/runtime-toast-l1.png
+EVID | badge-pixels.json | exists=true bytes>0 | exists=true bytes=1253 | docs/checks/badge-pixels.json
+EVID | ocr-five-states.json | exists=true bytes>0 | exists=true bytes=8816 | docs/checks/ocr-five-states.json

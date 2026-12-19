@@ -13,10 +13,16 @@ import { buildGuestViewModel, findContactFields } from '../miniprogram/component
 const logoFile = (assetPath: string) =>
   fileURLToPath(new URL('../miniprogram' + assetPath, import.meta.url));
 
-test('五种情况的数据齐备：4 张单卡 + 1 组横向滚动', () => {
-  assert.equal(singleCardCases.length, 4);
-  assert.deepEqual(singleCardCases.map((item) => item.id), ['case-01', 'case-02', 'case-03', 'case-04']);
+test('五种截图情况的数据齐备：5 张单卡 + 1 组横向滚动', () => {
+  assert.equal(singleCardCases.length, 5);
+  assert.deepEqual(singleCardCases.map((item) => item.id), ['case-01', 'case-02', 'case-03', 'case-04', 'case-05']);
   assert.equal(stripGuests.length, 4);
+  const l1 = buildGuestViewModel(mockGuests.l1Member);
+  assert.equal(l1.displayName, '顾明溪');
+  assert.equal(l1.showCertBadge, true);
+  assert.equal(l1.certBadgeText, 'L1');
+  assert.equal(l1.capabilityTags.length, 3);
+  assert.equal(l1.canNavigate, true);
 });
 
 test('case-01 完整信息：4 个标签、L2 徽章、可跳转', () => {
@@ -55,7 +61,7 @@ test('case-04 标签超 5 个：前 5 个 + 「+2」', () => {
   assert.equal(vm.certBadgeText, 'L3');
 });
 
-test('case-05 横向滚动：主持人卡片不渲染 action slot，其余渲染', () => {
+test('横向滚动：主持人卡片不渲染 action slot，其余渲染', () => {
   const vms = stripGuests.map((guest) => buildGuestViewModel(guest));
   assert.equal(vms.length, 4);
   assert.equal(vms[0].role, 'host');

@@ -1,4 +1,5 @@
-hygiene scan: files=62 text_scanned=50 rules=7
+hygiene scan: files=61 text_scanned=44 rules=7
+excluded: vendor=miniprogram/miniprogram_npm (TDesign devtools build); local=project.private.config.json
 rule=platform_token_prefix hits=0
 rule=bearer_header hits=0
 rule=full_commit_digest hits=0

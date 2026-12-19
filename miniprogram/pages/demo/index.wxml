@@ -6,15 +6,15 @@
 
   <view class="demo__case" wx:for="{{cards}}" wx:key="id">
     <text class="demo__case-label">{{item.id}} · {{item.label}}</text>
-    <podcast-guest-card guest="{{item.guest}}">
+    <podcast-guest-card id="guest-card-{{item.id}}" guest="{{item.guest}}">
       <view slot="action" class="demo__refer" data-name="{{item.guest.display_name}}" bindtap="onRefer">
         引荐给会员
       </view>
     </podcast-guest-card>
   </view>
 
-  <view class="demo__case">
-    <text class="demo__case-label">case-05 · 多位嘉宾横向滚动（含主持人，主持人不渲染 action slot）</text>
-    <podcast-guest-strip guests="{{stripGuests}}" />
+  <view class="demo__case" wx:if="{{showStrip}}">
+    <text class="demo__case-label">补充 · 多位嘉宾横向滚动（含主持人，主持人不渲染 action slot）</text>
+    <podcast-guest-strip id="guest-strip" guests="{{stripGuests}}" />
   </view>
 </view>

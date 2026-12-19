@@ -1,0 +1,94 @@
+{
+  "l0-unverified.png": {
+    "size": [
+      435,
+      939
+    ],
+    "warmCount": 0
+  },
+  "l1-member.png": {
+    "size": [
+      435,
+      939
+    ],
+    "warmCount": 85,
+    "warmBbox": [
+      352,
+      321,
+      376,
+      342
+    ],
+    "cropImage": "docs/checks/badge-l1-member8.png",
+    "cropBox": [
+      347,
+      316,
+      382,
+      348
+    ],
+    "ocr": [
+      {
+        "text": "L1",
+        "score": 0.999
+      }
+    ]
+  },
+  "l2-member.png": {
+    "size": [
+      435,
+      939
+    ],
+    "warmCount": 51,
+    "warmBbox": [
+      352,
+      334,
+      376,
+      354
+    ],
+    "cropImage": "docs/checks/badge-l2-member8.png",
+    "cropBox": [
+      347,
+      329,
+      382,
+      360
+    ],
+    "ocr": [
+      {
+        "text": "L2",
+        "score": 0.997
+      }
+    ]
+  },
+  "l3-member.png": {
+    "size": [
+      435,
+      939
+    ],
+    "warmCount": 50,
+    "warmBbox": [
+      352,
+      334,
+      376,
+      354
+    ],
+    "cropImage": "docs/checks/badge-l3-member8.png",
+    "cropBox": [
+      347,
+      329,
+      382,
+      360
+    ],
+    "ocr": [
+      {
+        "text": "L3",
+        "score": 0.996
+      }
+    ]
+  },
+  "non-member.png": {
+    "size": [
+      435,
+      939
+    ],
+    "warmCount": 0
+  }
+}

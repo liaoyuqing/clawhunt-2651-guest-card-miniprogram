@@ -1,7 +1,0 @@
-preview build: 5 case pages, source css rpx->px factor 0.5
-wrote docs/preview/case-01.html bytes=6553 viewport=375x360
-wrote docs/preview/case-02.html bytes=5768 viewport=375x230
-wrote docs/preview/case-03.html bytes=6432 viewport=375x336
-wrote docs/preview/case-04.html bytes=6654 viewport=375x344
-wrote docs/preview/case-05.html bytes=9591 viewport=375x344
-wrote docs/preview/index.html bytes=1074
